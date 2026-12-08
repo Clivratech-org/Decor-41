@@ -137,6 +137,10 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.5px;margin:70px 0 22px}
 .card{background:var(--p);border:1px solid var(--ln);border-radius:var(--radius);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column;position:relative}
 .card:hover{border-color:var(--a);box-shadow:0 16px 36px var(--sd);transform:translateY(-3px)}
 .card .art{aspect-ratio:1;overflow:hidden;background:var(--p2)}.card .art svg,.card .art img{transition:transform .5s;width:100%;height:100%;object-fit:cover}.card:hover .art svg,.card:hover .art img{transform:scale(1.05)}
+.art-empty{display:block;width:100%;height:100%;min-height:100%;background:linear-gradient(145deg,var(--p2),var(--p))}
+.gal .main .art-empty{position:absolute;inset:0}
+.collect .art .art-empty,.ci .th .art-empty,.mi .th .art-empty{min-height:100%}
+.custom-order-embed{display:block;padding:0;border:0;background:transparent;box-shadow:none}
 .card .bd{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}.card small{color:var(--mut)}.card h3{margin:2px 0;font-size:17px}
 .card p{margin:2px 0 8px;font-size:13px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto}

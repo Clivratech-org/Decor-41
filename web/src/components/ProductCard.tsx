@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ProductArt } from "@/lib/art";
 import { rupees } from "@/lib/money";
 import type { ProductCard as P } from "@/lib/products";
 import { useCart } from "@/context/CartContext";
@@ -16,7 +15,6 @@ export function ProductCard({ product }: { product: P }) {
   const { addItem, showToast } = useCart();
   const [imgOk, setImgOk] = useState(false);
   const inStock = product.variants.some((v) => v.stock > 0) || product.stock > 0;
-  const color = product.variants.find((v) => v.stock > 0)?.color || product.variants[0]?.color || "#8B5E3C";
   const cover =
     product.variants.find((v) => v.stock > 0 && v.imageUrl)?.imageUrl ||
     product.variants.find((v) => v.imageUrl)?.imageUrl ||
@@ -87,7 +85,7 @@ export function ProductCard({ product }: { product: P }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={cover} alt={product.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         ) : (
-          <ProductArt artKey={product.artKey} color={color} label={product.name} />
+          <span className="art-empty" aria-hidden />
         )}
       </div>
       <div className="bd">

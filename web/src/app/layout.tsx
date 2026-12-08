@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s · Decor 41",
   },
   description:
-    "Laser-cut décor, posters, wallpapers, faux greens and car accessories — made in Coimbatore.",
+    "From posters, metal art, photo frames, and wallpapers to 3D car frames, die-cast cars, spoiler stands, and artificial plants—find your style at Decor41.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
 };
 

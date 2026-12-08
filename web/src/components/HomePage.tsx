@@ -4,26 +4,14 @@ import Link from "next/link";
 import { useEffect, useState, type CSSProperties } from "react";
 import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
-import { ProductArt, laserArtSvg } from "@/lib/art";
+import { CustomOrderForm } from "@/components/CustomOrderForm";
 import type { ProductCard as P } from "@/lib/products";
 import type { ShippingSettings } from "@/lib/settings";
 import { useCart } from "@/context/CartContext";
 
 const HERO_FALLBACKS = ["/brand/hero-1.jpg", "/brand/hero-2.jpg", "/brand/hero-3.jpg"] as const;
 
-function CollectThumb({
-  src,
-  artKey,
-  color,
-  view,
-  label,
-}: {
-  src: string | null;
-  artKey: number;
-  color: string;
-  view: number;
-  label: string;
-}) {
+function CollectThumb({ src }: { src: string | null }) {
   const [ok, setOk] = useState(false);
   useEffect(() => {
     if (!src) {
@@ -44,7 +32,7 @@ function CollectThumb({
     };
   }, [src]);
   if (!src || !ok) {
-    return <ProductArt artKey={artKey} color={color} view={view} label={label} />;
+    return <span className="art-empty" aria-hidden />;
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -52,13 +40,23 @@ function CollectThumb({
   );
 }
 
+type HomeCategory = {
+  slug: string;
+  name: string;
+  description: string;
+  imageUrl?: string | null;
+  customOrderEnabled?: boolean;
+  customOrderTitle?: string;
+  customOrderBody?: string;
+};
+
 export function HomePage({
   categories,
   products,
   settings,
   coupons,
 }: {
-  categories: { slug: string; name: string; description: string; imageUrl?: string | null }[];
+  categories: HomeCategory[];
   products: P[];
   settings: ShippingSettings;
   coupons: { code: string; discountPercent: number }[];
@@ -101,18 +99,18 @@ export function HomePage({
             <img src="/brand/decor41-logo-clear.png" alt="Decor41" />
           </div>
           <h1>
-            Style it. Cut it.
-            <em> Drive it.</em>
+            <em>Spaces that feel like you.</em>
           </h1>
           <p className="mut">
-            Premium décor &amp; automotive collectibles designed to make your space stand out.
+            From posters, metal art, photo frames, and wallpapers to 3D car frames, die-cast cars, spoiler
+            stands, and artificial plants—find your style at Decor41.
           </p>
           <div className="hero-cta">
             <Link className="btn" href={`/c/${firstShop}`}>
               Explore Collection →
             </Link>
             <Link className="btn g" href="/custom">
-              Create Your Own
+              Custom orders
             </Link>
           </div>
           <div className="hero-dots" aria-hidden>
@@ -130,18 +128,11 @@ export function HomePage({
         <div className="collect-grid">
           {categories.map((c) => {
             const sample = products.find((p) => p.categorySlug === c.slug) || products[0];
-            const color = sample?.variants[0]?.color || "#8B5E3C";
             const thumb = c.imageUrl || sample?.imageUrl || null;
             return (
               <Link key={c.slug} className="collect" href={`/c/${c.slug}`}>
                 <div className="art">
-                  <CollectThumb
-                    src={thumb}
-                    artKey={sample?.artKey ?? 1}
-                    color={color}
-                    view={c.slug.length % 3 === 0 ? 2 : 0}
-                    label={c.name}
-                  />
+                  <CollectThumb src={thumb} />
                 </div>
                 <b>
                   {c.name}
@@ -158,7 +149,7 @@ export function HomePage({
           {(
             "★ Free shipping over ₹" +
             settings.freeShippingThreshold +
-            " &nbsp; ★ Dispatch in 5–9 working days &nbsp; ★ Secure UPI & card payments &nbsp; ★ 7-day returns &nbsp; "
+            " · ★ Dispatch in 5–9 working days · ★ Secure UPI & card payments · ★ 7-day returns · "
           ).repeat(6)}
         </div>
       </div>
@@ -174,28 +165,21 @@ export function HomePage({
           ))}
         </div>
 
-        <h2>Made to order</h2>
-        <div className="feat">
-          <div className="vis">
-            <div className="pat" />
-            <span dangerouslySetInnerHTML={{ __html: laserArtSvg() }} />
-          </div>
-          <div className="tx">
-            <span className="chip">Custom laser cutting</span>
-            <h2 style={{ margin: "10px 0" }}>Your design. Our laser.</h2>
-            <p className="mut">
-              Send a sketch, logo or name — we cut it in wood, acrylic or metal and ship it ready to hang.
-            </p>
-            <ul>
-              <li>Upload any sketch, logo or name</li>
-              <li>Birch, walnut, acrylic or metal</li>
-              <li>Preview approval before cutting</li>
-            </ul>
-            <Link className="btn" href="/custom">
-              Start a custom order
-            </Link>
-          </div>
-        </div>
+        <h2>Custom orders</h2>
+        <CustomOrderForm
+          embedded
+          categories={categories.map((c) => ({ slug: c.slug, name: c.name }))}
+          customCategories={categories
+            .filter((c) => c.customOrderEnabled)
+            .map((c) => ({
+              slug: c.slug,
+              name: c.name,
+              customOrderEnabled: c.customOrderEnabled,
+              customOrderTitle: c.customOrderTitle,
+              customOrderBody: c.customOrderBody,
+            }))}
+          settings={settings}
+        />
 
         <h2>How it works</h2>
         <div className="steps">
@@ -219,7 +203,7 @@ export function HomePage({
         <div className="g4" style={{ marginTop: 70 }}>
           {[
             ["12000", "+", "Orders delivered"],
-            ["850", "+", "Designs laser cut"],
+            ["850", "+", "Custom orders crafted"],
             ["7", "", "Product lines"],
             ["4.9", "★", "Average rating"],
           ].map((x) => (

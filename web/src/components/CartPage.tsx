@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
-import { ProductArt } from "@/lib/art";
 import { rupees } from "@/lib/money";
 import type { ProductCard as P } from "@/lib/products";
 import type { ShippingSettings } from "@/lib/settings";
@@ -76,7 +75,7 @@ export function CartPageClient({
             <circle cx="84" cy="92" r="5" fill="#8B5E3C" />
           </svg>
           <h1 style={{ fontSize: 38 }}>Your cart is empty</h1>
-          <p className="mut">Add a laser-cut piece, poster or car accessory to get started.</p>
+          <p className="mut">Add a poster, frame or car accessory to get started.</p>
           <Link className="btn" href="/">
             Start shopping
           </Link>
@@ -118,7 +117,7 @@ export function CartPageClient({
             {cart.map((c) => (
               <div className="ci" key={c.key}>
                 <Link className="th" href={`/p/${c.slug}`}>
-                  <ProductArt artKey={c.artKey} color={c.color} variantIndex={c.variantIndex} label={c.name} />
+                  <span className="art-empty" aria-hidden />
                 </Link>
                 <div>
                   <small className="mut">{c.categoryName}</small>

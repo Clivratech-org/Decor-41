@@ -5,7 +5,6 @@ import Script from "next/script";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Footer } from "@/components/Footer";
-import { ProductArt } from "@/lib/art";
 import { rupees } from "@/lib/money";
 import type { ShippingSettings } from "@/lib/settings";
 import { useCart } from "@/context/CartContext";
@@ -337,7 +336,7 @@ export function CheckoutPageClient({
             {cart.map((c) => (
               <div className="mi" key={c.key}>
                 <div className="th">
-                  <ProductArt artKey={c.artKey} color={c.color} variantIndex={c.variantIndex} label={c.name} />
+                  <span className="art-empty" aria-hidden />
                   <em>{c.qty}</em>
                 </div>
                 <div>

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
-import { ProductArt } from "@/lib/art";
 import { mrpFrom, rupees } from "@/lib/money";
 import type { ProductCard as P } from "@/lib/products";
 import type { ShippingSettings } from "@/lib/settings";
@@ -12,7 +11,6 @@ import { useCart } from "@/context/CartContext";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/components/Icons";
 import { whatsappOrderUrl } from "@/lib/whatsapp-order";
-import { MAX_PRODUCT_PHOTOS } from "@/lib/photos";
 
 type Detail = P & {
   description: string;
@@ -149,7 +147,7 @@ export function ProductDetail({
                   style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
               ) : (
-                <ProductArt artKey={product.artKey} color={variant.color} variantIndex={v} view={i} label={product.name} />
+                <span className="art-empty" aria-hidden />
               )}
               {gallery.length > 1 && photo && photoOk ? (
                 <span className="photo-count">
@@ -157,27 +155,22 @@ export function ProductDetail({
                 </span>
               ) : null}
             </div>
-            <div className="thumbs">
-              {Array.from({ length: MAX_PRODUCT_PHOTOS }, (_, j) => {
-                const url = gallery[j];
-                return (
+            {gallery.length ? (
+              <div className="thumbs">
+                {gallery.map((url, j) => (
                   <button
-                    key={url ? `${url}-${j}` : `art-${j}`}
+                    key={`${url}-${j}`}
                     className={j === i ? "on" : ""}
-                    aria-label={url ? `Photo ${j + 1}` : `View ${j + 1}`}
+                    aria-label={`Photo ${j + 1}`}
                     onClick={() => setI(j)}
                     type="button"
                   >
-                    {url ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={url} alt="" />
-                    ) : (
-                      <ProductArt artKey={product.artKey} color={variant.color} variantIndex={v} view={j} label={product.name} />
-                    )}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={url} alt="" />
                   </button>
-                );
-              })}
-            </div>
+                ))}
+              </div>
+            ) : null}
           </div>
           <div>
             <span className="chip">{product.categoryName}</span>
@@ -335,7 +328,7 @@ export function ProductDetail({
         </div>
         <div className={`tp ${tab === 3 ? "on" : ""}`}>
           <p>
-            Standard delivery takes {settings.shippingStandardDays} across India (custom laser-cut items add{" "}
+            Standard delivery takes {settings.shippingStandardDays} across India (custom orders add{" "}
             {settings.customProductionDays} for production). Shipping is free on orders over ₹
             {settings.freeShippingThreshold}, otherwise ₹{settings.shippingStandardFee}; express is ₹
             {settings.shippingExpressFee}. Unused products can be returned within {settings.returnPolicyDays} days.

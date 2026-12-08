@@ -19,8 +19,9 @@ export function Footer({
               <img src="/brand/decor41-logo-clear.png" alt="Decor41" />
             </Link>
             <p>
-              Laser-cut décor, posters, wallpapers, faux greens and car accessories — designed and made in
-              Coimbatore.
+              {top.length
+                ? `${top.map((c) => c.name).join(", ")} — find your style at Decor41.`
+                : "Find your style at Decor41."}
             </p>
           </div>
           <div>
@@ -39,7 +40,7 @@ export function Footer({
               </Link>
             ))}
             <Link href="/cart">Your cart</Link>
-            <Link href="/custom">Custom laser cut</Link>
+            <Link href="/custom">Custom orders</Link>
           </div>
           <div>
             <h4>Contact</h4>

@@ -21,6 +21,9 @@ export default async function Page() {
           name: c.name,
           description: c.description,
           imageUrl: c.imageUrl,
+          customOrderEnabled: c.customOrderEnabled,
+          customOrderTitle: c.customOrderTitle,
+          customOrderBody: c.customOrderBody,
         }))}
       products={products}
       settings={settings}
