@@ -1,23 +1,10 @@
 import type { Metadata } from "next";
-import { DM_Sans, Fraunces } from "next/font/google";
 import { CartProvider } from "@/context/CartContext";
 import { SessionProvider } from "@/components/SessionProvider";
 import { SiteChrome } from "@/components/SiteChrome";
 import { getCategories } from "@/lib/products";
 import { getSettings } from "@/lib/settings";
 import "./globals.css";
-
-const dm = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-dm",
-});
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-fraunces",
-});
 
 export const dynamic = "force-dynamic";
 
@@ -35,7 +22,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const [categories, settings] = await Promise.all([getCategories(), getSettings()]);
 
   return (
-    <html lang="en" className={`${dm.variable} ${fraunces.variable}`} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+        />
+      </head>
       <body>
         <SessionProvider>
           <CartProvider>

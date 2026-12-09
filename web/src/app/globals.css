@@ -1,1 +1,6 @@
 @import "./prototype.css";
+
+:root {
+  --font-dm: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-fraunces: "Fraunces", Georgia, serif;
+}
