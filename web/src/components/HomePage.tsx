@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
 import { CustomOrderForm } from "@/components/CustomOrderForm";
 import type { ProductCard as P } from "@/lib/products";
+import type { ReviewItem } from "@/lib/reviews";
 import type { ShippingSettings } from "@/lib/settings";
 import { useCart } from "@/context/CartContext";
 
@@ -55,15 +56,18 @@ export function HomePage({
   products,
   settings,
   coupons,
+  reviews,
 }: {
   categories: HomeCategory[];
   products: P[];
   settings: ShippingSettings;
   coupons: { code: string; discountPercent: number }[];
+  reviews: ReviewItem[];
 }) {
   const { showToast } = useCart();
   const [lead, setLead] = useState({ name: "", contact: "", interest: "", notes: "" });
   const [sending, setSending] = useState(false);
+  const [heroIdx, setHeroIdx] = useState(0);
   const firstShop = categories[0]?.slug || "laser";
   const hero1 = settings.heroImage1 || HERO_FALLBACKS[0];
   const hero2 = settings.heroImage2 || HERO_FALLBACKS[1];
@@ -71,6 +75,13 @@ export function HomePage({
   const hero1m = settings.heroImage1Mobile || hero1;
   const hero2m = settings.heroImage2Mobile || hero2;
   const hero3m = settings.heroImage3Mobile || hero3;
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setHeroIdx((prev) => (prev + 1) % 3);
+    }, 6000);
+    return () => clearInterval(id);
+  }, []);
 
   return (
     <>
@@ -88,9 +99,9 @@ export function HomePage({
         }
       >
         <div className="hero-photo" aria-hidden>
-          <span className="hero-slide a" />
-          <span className="hero-slide b" />
-          <span className="hero-slide c" />
+          <span className={`hero-slide a${heroIdx === 0 ? " on" : ""}`} />
+          <span className={`hero-slide b${heroIdx === 1 ? " on" : ""}`} />
+          <span className={`hero-slide c${heroIdx === 2 ? " on" : ""}`} />
         </div>
         <div className="hero-veil" aria-hidden />
         <div className="hero-inner">
@@ -106,22 +117,29 @@ export function HomePage({
             stands, and artificial plants—find your style at Decor41.
           </p>
           <div className="hero-cta">
-            <Link className="btn" href={`/c/${firstShop}`}>
+            <a className="btn" href="#collections">
               Explore Collection →
-            </Link>
+            </a>
             <Link className="btn g" href="/custom">
               Custom orders
             </Link>
           </div>
-          <div className="hero-dots" aria-hidden>
-            <i className="on" />
-            <i />
-            <i />
+          <div className="hero-dots" role="tablist" aria-label="Hero slides">
+            {[0, 1, 2].map((idx) => (
+              <button
+                key={idx}
+                type="button"
+                className={heroIdx === idx ? "on" : ""}
+                aria-label={`Show slide ${idx + 1}`}
+                aria-selected={heroIdx === idx}
+                onClick={() => setHeroIdx(idx)}
+              />
+            ))}
           </div>
         </div>
       </section>
 
-      <div className="w collections">
+      <div className="w collections" id="collections">
         <div className="sh">
           <h2>Shop collections</h2>
         </div>
@@ -218,21 +236,36 @@ export function HomePage({
           ))}
         </div>
 
-        <h2>Loved by customers</h2>
-        <div className="g4">
-          {[
-            ["Meera S.", "The mandala looks stunning in our living room."],
-            ["Arjun K.", "Spoiler fit perfectly, great finish."],
-            ["Rahul V.", "Wallpaper was easy to apply and looks premium."],
-          ].map((t) => (
-            <div className="tm" key={t[0]}>
-              <div className="stars">★★★★★</div>
-              <p>{t[1]}</p>
-              <span className="av">{t[0][0]}</span>
-              <b>{t[0]}</b>
-            </div>
-          ))}
-        </div>
+        {reviews.length > 0 ? (
+          <>
+            <h2>Loved by customers</h2>
+            {reviews.length > 4 ? (
+              <div className="tm-marquee">
+                <div className="tm-track">
+                  {[...reviews, ...reviews].map((t, idx) => (
+                    <div className="tm" key={`${t.id}-${idx}`}>
+                      <div className="stars">{"★".repeat(Math.min(5, Math.max(1, t.rating)))}</div>
+                      <p>{t.text}</p>
+                      <span className="av">{(t.author || "?")[0]}</span>
+                      <b>{t.author}</b>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="g4">
+                {reviews.map((t) => (
+                  <div className="tm" key={t.id}>
+                    <div className="stars">{"★".repeat(Math.min(5, Math.max(1, t.rating)))}</div>
+                    <p>{t.text}</p>
+                    <span className="av">{(t.author || "?")[0]}</span>
+                    <b>{t.author}</b>
+                  </div>
+                ))}
+              </div>
+            )}
+          </>
+        ) : null}
 
         <div className="nl">
           <h2 style={{ margin: "0 0 10px", color: "#FAF6F0" }}>

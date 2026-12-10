@@ -1,15 +1,17 @@
 import { HomePage } from "@/components/HomePage";
 import { getCategories, getProducts } from "@/lib/products";
+import { getVisibleReviews } from "@/lib/reviews";
 import { getFeaturedCoupons, getSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
-  const [categories, products, settings, coupons] = await Promise.all([
+  const [categories, products, settings, coupons, reviews] = await Promise.all([
     getCategories(),
     getProducts(),
     getSettings(),
     getFeaturedCoupons(),
+    getVisibleReviews(),
   ]);
 
   return (
@@ -28,6 +30,7 @@ export default async function Page() {
       products={products}
       settings={settings}
       coupons={coupons}
+      reviews={reviews}
     />
   );
 }

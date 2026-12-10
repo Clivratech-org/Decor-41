@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { rupees } from "@/lib/money";
 import { useEffect, useMemo, useState } from "react";
 
@@ -11,7 +12,13 @@ type OrderRow = {
 };
 
 type LeadRow = { status: string; kind?: string };
-type ProductRow = { stock: number; visible?: boolean };
+type ProductRow = {
+  id: number;
+  name: string;
+  categoryName?: string;
+  stock: number;
+  visible?: boolean;
+};
 
 function dayKey(date: Date) {
   const y = date.getFullYear();
@@ -38,6 +45,7 @@ export default function AdminDashboardPage() {
   const [leads, setLeads] = useState<LeadRow[]>([]);
   const [products, setProducts] = useState<ProductRow[]>([]);
   const [couponCount, setCouponCount] = useState(0);
+  const [showLowStock, setShowLowStock] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -130,15 +138,77 @@ export default function AdminDashboardPage() {
           <b>{leads.filter((l) => l.kind === "custom").length}</b>
           Custom orders
         </div>
-        <div className="k">
+        <button
+          type="button"
+          className="k"
+          onClick={() => setShowLowStock((v) => !v)}
+          style={{
+            textAlign: "left",
+            cursor: "pointer",
+            borderColor: showLowStock ? "var(--a)" : undefined,
+          }}
+        >
           <b>{products.filter((p) => p.stock < 10).length}</b>
-          Low stock
-        </div>
+          Low stock {showLowStock ? "▲" : "▼"}
+        </button>
         <div className="k">
           <b>{couponCount}</b>
           Active coupons
         </div>
       </div>
+      {showLowStock ? (
+        <div className="bx">
+          <div className="page-head">
+            <div>
+              <h3 style={{ margin: "0 0 4px" }}>Low stock products ({products.filter((p) => p.stock < 10).length})</h3>
+              <p className="hint" style={{ margin: 0 }}>
+                Products with fewer than 10 units in stock. Click any product to update stock.
+              </p>
+            </div>
+            <button type="button" className="btn g" onClick={() => setShowLowStock(false)}>
+              Close
+            </button>
+          </div>
+          {products.filter((p) => p.stock < 10).length === 0 ? (
+            <p className="hint">All products are well stocked.</p>
+          ) : (
+            <div style={{ display: "grid", gap: 8, marginTop: 12 }}>
+              {products
+                .filter((p) => p.stock < 10)
+                .sort((a, b) => a.stock - b.stock)
+                .map((p) => (
+                  <Link
+                    key={p.id}
+                    href={`/admin/products/${p.id}`}
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: 12,
+                      padding: "10px 14px",
+                      borderRadius: 10,
+                      border: "1px solid var(--ln)",
+                      textDecoration: "none",
+                      color: "inherit",
+                    }}
+                  >
+                    <span>
+                      <b>{p.name}</b>
+                      {p.categoryName ? (
+                        <small className="hint" style={{ marginLeft: 8 }}>
+                          {p.categoryName}
+                        </small>
+                      ) : null}
+                    </span>
+                    <span className={`pill ${p.stock === 0 ? "Refunded" : "Pending"}`}>
+                      {p.stock === 0 ? "Out of stock" : `${p.stock} left`}
+                    </span>
+                  </Link>
+                ))}
+            </div>
+          )}
+        </div>
+      ) : null}
       <div className="bx">
         <div className="page-head">
           <div>
