@@ -1,6 +1,6 @@
 import { revalidatePath } from "next/cache";
 
-/** Default ISR window for public catalog pages (seconds). */
+/** Default ISR window for public catalog pages (seconds). Keep in sync with `export const revalidate = 120` on storefront pages (Next.js requires a literal there). */
 export const STOREFRONT_REVALIDATE_SECONDS = 120;
 
 /**

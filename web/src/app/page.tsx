@@ -1,10 +1,9 @@
 import { HomePage } from "@/components/HomePage";
-import { STOREFRONT_REVALIDATE_SECONDS } from "@/lib/cache";
 import { getCategories, getProducts } from "@/lib/products";
 import { getVisibleReviews } from "@/lib/reviews";
 import { getFeaturedCoupons, getSettings } from "@/lib/settings";
 
-export const revalidate = STOREFRONT_REVALIDATE_SECONDS;
+export const revalidate = 120;
 
 export default async function Page() {
   const [categories, products, settings, coupons, reviews] = await Promise.all([

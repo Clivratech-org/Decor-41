@@ -1,9 +1,8 @@
 import { CartPageClient } from "@/components/CartPage";
-import { STOREFRONT_REVALIDATE_SECONDS } from "@/lib/cache";
 import { getCategories, getProducts } from "@/lib/products";
 import { getSettings } from "@/lib/settings";
 
-export const revalidate = STOREFRONT_REVALIDATE_SECONDS;
+export const revalidate = 120;
 export const metadata = { title: "Cart" };
 
 export default async function CartRoute() {

@@ -1,9 +1,8 @@
 import { CustomOrderForm } from "@/components/CustomOrderForm";
-import { STOREFRONT_REVALIDATE_SECONDS } from "@/lib/cache";
 import { getCategories } from "@/lib/products";
 import { getSettings } from "@/lib/settings";
 
-export const revalidate = STOREFRONT_REVALIDATE_SECONDS;
+export const revalidate = 120;
 export const metadata = { title: "Custom order" };
 
 export default async function CustomPage({

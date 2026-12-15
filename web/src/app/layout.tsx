@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import { CartProvider } from "@/context/CartContext";
 import { SessionProvider } from "@/components/SessionProvider";
 import { SiteChrome } from "@/components/SiteChrome";
-import { STOREFRONT_REVALIDATE_SECONDS } from "@/lib/cache";
 import { getCategories } from "@/lib/products";
 import { getSettings } from "@/lib/settings";
 import "./globals.css";
 
-/** ISR: catalog/nav refresh on a short window; admin mutations also call revalidateStorefront(). */
-export const revalidate = STOREFRONT_REVALIDATE_SECONDS;
+/** ISR: catalog/nav refresh on a short window; admin mutations also call revalidateStorefront(). Must be a literal for Next.js. */
+export const revalidate = 120;
 
 export const metadata: Metadata = {
   title: {

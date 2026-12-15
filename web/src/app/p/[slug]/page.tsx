@@ -1,10 +1,9 @@
 import { notFound } from "next/navigation";
 import { ProductDetail } from "@/components/ProductDetail";
-import { STOREFRONT_REVALIDATE_SECONDS } from "@/lib/cache";
 import { getCategories, getProductBySlug, getProducts } from "@/lib/products";
 import { getSettings } from "@/lib/settings";
 
-export const revalidate = STOREFRONT_REVALIDATE_SECONDS;
+export const revalidate = 120;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
