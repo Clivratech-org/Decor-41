@@ -1,4 +1,5 @@
 import { getAdminSession } from "@/lib/auth";
+import { revalidateStorefront } from "@/lib/cache";
 import { prisma } from "@/lib/prisma";
 import { slugify } from "@/lib/slug";
 import { normalizeMediaUrl } from "@/lib/storage";
@@ -70,6 +71,7 @@ export async function POST(req: Request) {
       customOrderBody: body.customOrderBody?.trim() || "",
     },
   });
+  revalidateStorefront({ categorySlug: category.slug });
   return NextResponse.json({ ok: true, id: category.id });
 }
 
@@ -127,6 +129,7 @@ export async function PUT(req: Request) {
         body.customOrderBody !== undefined ? body.customOrderBody.trim() : existing.customOrderBody,
     },
   });
+  revalidateStorefront({ categorySlug: existing.slug });
   return NextResponse.json({ ok: true });
 }
 
@@ -136,6 +139,7 @@ export async function DELETE(req: Request) {
   }
   const id = new URL(req.url).searchParams.get("id");
   if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });
+  const existing = await prisma.category.findUnique({ where: { id }, select: { slug: true } });
   const [count, children] = await Promise.all([
     prisma.product.count({ where: { categoryId: id } }),
     prisma.category.count({ where: { parentId: id } }),
@@ -147,5 +151,6 @@ export async function DELETE(req: Request) {
     return NextResponse.json({ error: "Remove the products in this category first" }, { status: 400 });
   }
   await prisma.category.delete({ where: { id } });
+  revalidateStorefront({ categorySlug: existing?.slug });
   return NextResponse.json({ ok: true });
 }

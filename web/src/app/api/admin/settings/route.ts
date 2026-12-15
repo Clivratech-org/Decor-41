@@ -1,4 +1,5 @@
 import { getAdminSession } from "@/lib/auth";
+import { revalidateStorefront } from "@/lib/cache";
 import { getSettings, setSettings, type ShippingSettings } from "@/lib/settings";
 import { NextResponse } from "next/server";
 
@@ -39,5 +40,6 @@ export async function PUT(req: Request) {
     if (body[key] !== undefined) patch[key] = body[key] as string | number;
   }
   await setSettings(patch);
+  revalidateStorefront();
   return NextResponse.json(await getSettings());
 }

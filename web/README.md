@@ -7,7 +7,7 @@ Next.js storefront + admin panel matching the approved HTML prototype and servic
 - **Next.js 16** (App Router) + TypeScript
 - **Prisma** + **PostgreSQL** (Neon in production)
 - **Razorpay** (UPI / Cards — no COD)
-- Deploy target: **Vercel** (or any Node host)
+- Deploy target: **Netlify** (+ Neon DB, Cloudflare R2 media)
 
 ## Quick start
 
@@ -20,6 +20,7 @@ npm run dev
 
 - Store: http://localhost:3000  
 - Admin: http://localhost:3000/admin  
+- Delivery checklist (go-live): see [`../DELIVERY.md`](../DELIVERY.md)
 
 ### Default admin
 
@@ -28,13 +29,14 @@ npm run dev
 | Email    | `admin@decor41.com` |
 | Password | `Decor41@Admin`     |
 
-Change these in `.env` (`ADMIN_EMAIL` / `ADMIN_PASSWORD`) and re-run `npm run db:seed`.
+Change these in `.env` (`ADMIN_EMAIL` / `ADMIN_PASSWORD`) and re-run `npm run db:seed`, or use **Admin → Account** / **Forgot password** after first login.
 
 ## Environment
 
 Copy `.env.example` → `.env`:
 
 - `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` / `NEXT_PUBLIC_RAZORPAY_KEY_ID` — leave empty for **demo checkout** (orders marked Paid without gateway)
+- `RESEND_API_KEY` / `EMAIL_FROM` — required for admin forgot-password emails (Resend free tier)
 - Contact / WhatsApp defaults use **86677 06941** from the agreement
 
 ## Features

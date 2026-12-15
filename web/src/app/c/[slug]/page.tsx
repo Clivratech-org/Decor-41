@@ -3,8 +3,11 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { ProductFilters } from "@/components/ProductFilters";
 import { SafeImage } from "@/components/SafeImage";
+import { STOREFRONT_REVALIDATE_SECONDS } from "@/lib/cache";
 import { getCategories, getProducts } from "@/lib/products";
 import { getSettings } from "@/lib/settings";
+
+export const revalidate = STOREFRONT_REVALIDATE_SECONDS;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

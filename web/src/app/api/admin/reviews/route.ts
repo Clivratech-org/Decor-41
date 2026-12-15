@@ -1,4 +1,5 @@
 import { getAdminSession } from "@/lib/auth";
+import { revalidateStorefront } from "@/lib/cache";
 import { prisma } from "@/lib/prisma";
 import { DEFAULT_REVIEWS } from "@/lib/reviews";
 import { NextResponse } from "next/server";
@@ -53,6 +54,7 @@ export async function POST(req: Request) {
       sortOrder: (max._max.sortOrder ?? -1) + 1,
     },
   });
+  revalidateStorefront();
   return NextResponse.json(created);
 }
 
@@ -86,6 +88,7 @@ export async function PUT(req: Request) {
       visible: body.visible !== undefined ? !!body.visible : existing.visible,
     },
   });
+  revalidateStorefront();
   return NextResponse.json(updated);
 }
 
@@ -99,5 +102,6 @@ export async function DELETE(req: Request) {
     return NextResponse.json({ error: "id required" }, { status: 400 });
   }
   await prisma.review.delete({ where: { id } });
+  revalidateStorefront();
   return NextResponse.json({ ok: true });
 }

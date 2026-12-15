@@ -1,4 +1,5 @@
 import { getAdminSession } from "@/lib/auth";
+import { revalidateStorefront } from "@/lib/cache";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
@@ -40,6 +41,7 @@ export async function POST(req: Request) {
       showOnSite: !!body.showOnSite,
     },
   });
+  revalidateStorefront();
   return NextResponse.json({ ok: true, id: coupon.id });
 }
 
@@ -75,6 +77,7 @@ export async function PUT(req: Request) {
       showOnSite: body.showOnSite !== undefined ? !!body.showOnSite : existing.showOnSite,
     },
   });
+  revalidateStorefront();
   return NextResponse.json({ ok: true });
 }
 
@@ -85,5 +88,6 @@ export async function DELETE(req: Request) {
   const id = new URL(req.url).searchParams.get("id");
   if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });
   await prisma.coupon.delete({ where: { id } });
+  revalidateStorefront();
   return NextResponse.json({ ok: true });
 }

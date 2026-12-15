@@ -1,10 +1,13 @@
 "use client";
 
-import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { FormEvent, useMemo, useState, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 
-export default function AdminLoginPage() {
+function AdminLoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const resetOk = useMemo(() => searchParams.get("reset") === "1", [searchParams]);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [err, setErr] = useState("");
@@ -41,6 +44,9 @@ export default function AdminLoginPage() {
           Decor<b style={{ color: "var(--a)" }}>41</b> Admin
         </h1>
         <p>Sign in with your admin account.</p>
+        {resetOk ? (
+          <p style={{ color: "var(--a)", fontSize: 14 }}>Password updated. Sign in with your new password.</p>
+        ) : null}
         {err ? <div className="err">{err}</div> : null}
         <form onSubmit={onSubmit}>
           <label htmlFor="email">Email</label>
@@ -67,7 +73,31 @@ export default function AdminLoginPage() {
             </button>
           </div>
         </form>
+        <p style={{ marginTop: 18, fontSize: 13 }}>
+          <Link href="/admin/forgot-password" style={{ color: "var(--b)" }}>
+            Forgot password?
+          </Link>
+        </p>
       </div>
     </div>
+  );
+}
+
+export default function AdminLoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="login-wrap">
+          <div className="login-box">
+            <h1>
+              Decor<b style={{ color: "var(--a)" }}>41</b> Admin
+            </h1>
+            <p>Loading…</p>
+          </div>
+        </div>
+      }
+    >
+      <AdminLoginForm />
+    </Suspense>
   );
 }

@@ -12,7 +12,10 @@ const nav = [
   { href: "/admin/reviews", label: "⭐ Reviews" },
   { href: "/admin/coupons", label: "🏷️ Coupons" },
   { href: "/admin/shipping", label: "⚙️ Settings" },
+  { href: "/admin/account", label: "🔑 Account" },
 ];
+
+const PUBLIC_ADMIN_PATHS = new Set(["/admin/login", "/admin/forgot-password", "/admin/reset-password"]);
 
 export default function AdminLayoutClient({
   hasSession,
@@ -23,18 +26,18 @@ export default function AdminLayoutClient({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const isLogin = pathname === "/admin/login";
+  const isPublicAuth = PUBLIC_ADMIN_PATHS.has(pathname);
 
   useEffect(() => {
-    if (!hasSession && !isLogin) {
+    if (!hasSession && !isPublicAuth) {
       router.replace("/admin/login");
     }
-    if (hasSession && isLogin) {
+    if (hasSession && isPublicAuth) {
       router.replace("/admin");
     }
-  }, [hasSession, isLogin, router]);
+  }, [hasSession, isPublicAuth, router]);
 
-  if (isLogin) {
+  if (isPublicAuth) {
     return <div className="admin-app">{children}</div>;
   }
 
