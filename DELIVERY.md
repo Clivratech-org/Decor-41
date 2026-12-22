@@ -16,8 +16,8 @@ Use this before handing the live site to the client. Stack: **Netlify** (Next.js
 
 ## 2. Database & admin access
 
-- [ ] Run schema sync on production Neon (`npx prisma db push` from `web/`)
-- [ ] Seed once if needed (`npm run db:seed`) — then **change admin password**
+- [ ] Schema sync: Netlify build runs `prisma db push` automatically. If tables are still missing, run `npx prisma db push` from `web/` against the production `DATABASE_URL`.
+- [ ] Seed once if needed (`npm run db:seed`) — **do not re-seed a live database** (it wipes products/orders). Then **change admin password**. If the catalog is already loaded another way, create the admin row without running the full seed.
 - [ ] Sign in at `/admin/login`
 - [ ] Change password at **Admin → Account** (or use Forgot password → email link)
 - [ ] Confirm forgot/reset email arrives (check spam); without Resend, resets only log a **dev** link locally
