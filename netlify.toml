@@ -3,5 +3,9 @@
   command = "npm run build"
   publish = ".next"
 
+[build.environment]
+  # Razorpay Key ID is public and is inlined into checkout. The secret key must stay server-only.
+  SECRETS_SCAN_OMIT_KEYS = "RAZORPAY_KEY_ID,NEXT_PUBLIC_RAZORPAY_KEY_ID"
+
 [[plugins]]
   package = "@netlify/plugin-nextjs"

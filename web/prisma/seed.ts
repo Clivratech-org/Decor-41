@@ -317,7 +317,10 @@ async function main() {
   await prisma.admin.deleteMany();
 
   const email = process.env.ADMIN_EMAIL || "admin@decor41.com";
-  const password = process.env.ADMIN_PASSWORD || "Decor41@Admin";
+  const password = process.env.ADMIN_PASSWORD?.trim();
+  if (!password) {
+    throw new Error("Set ADMIN_PASSWORD in the environment before seeding.");
+  }
   await prisma.admin.create({
     data: {
       email,
@@ -381,7 +384,7 @@ async function main() {
     update: {},
   });
 
-  console.log(`Seeded admin ${email} / ${password}`);
+  console.log(`Seeded admin ${email}`);
   console.log(`Seeded ${products.length} products`);
 }
 

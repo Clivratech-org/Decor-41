@@ -22,14 +22,9 @@ npm run dev
 - Admin: http://localhost:3000/admin  
 - Delivery checklist (go-live): see [`../DELIVERY.md`](../DELIVERY.md)
 
-### Default admin
+### Admin login
 
-| Field    | Value              |
-|----------|--------------------|
-| Email    | `admin@decor41.com` |
-| Password | `Decor41@Admin`     |
-
-Change these in `.env` (`ADMIN_EMAIL` / `ADMIN_PASSWORD`) and re-run `npm run db:seed`, or use **Admin → Account** / **Forgot password** after first login.
+Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` before `npm run db:seed`. After first login, change the password at **Admin → Account**, or use **Forgot password**. Do not reuse a password that is written in the repo.
 
 ## Environment
 
