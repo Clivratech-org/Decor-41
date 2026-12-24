@@ -11,6 +11,8 @@ export function revalidateStorefront(opts?: { productSlug?: string; categorySlug
   revalidatePath("/", "layout");
   revalidatePath("/");
   revalidatePath("/custom");
+  revalidatePath("/privacy");
+  revalidatePath("/terms");
   revalidatePath("/s");
   revalidatePath("/cart");
   revalidatePath("/checkout");

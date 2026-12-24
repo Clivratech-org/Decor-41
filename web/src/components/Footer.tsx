@@ -41,6 +41,8 @@ export function Footer({
             ))}
             <Link href="/cart">Your cart</Link>
             <Link href="/custom">Custom orders</Link>
+            <Link href="/privacy">Privacy policy</Link>
+            <Link href="/terms">Terms of service</Link>
           </div>
           <div>
             <h4>Contact</h4>
