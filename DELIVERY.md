@@ -61,7 +61,7 @@ Storefront pages revalidate about every **120 seconds**. Admin create/update/del
 
 | Task | Where |
 |------|--------|
-| Change admin password | `/admin/account` |
+| Change admin password or login email | `/admin/account` |
 | Forgot password | `/admin/forgot-password` |
 | Reset via email | Link in Resend email → `/admin/reset-password?token=…` |
 | Bust storefront cache | Save any product/category/settings/review/coupon in admin |

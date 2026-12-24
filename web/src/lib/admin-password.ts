@@ -17,6 +17,37 @@ function hashToken(token: string) {
   return createHash("sha256").update(token).digest("hex");
 }
 
+function normalizeEmail(email: string) {
+  return email.toLowerCase().trim();
+}
+
+function isValidEmail(email: string) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+export async function changeAdminEmail(adminId: string, currentPassword: string, newEmail: string) {
+  const email = normalizeEmail(newEmail);
+  if (!isValidEmail(email)) return { ok: false as const, error: "Enter a valid email address." };
+
+  const admin = await prisma.admin.findUnique({ where: { id: adminId } });
+  if (!admin) return { ok: false as const, error: "Admin not found." };
+
+  const matches = await bcrypt.compare(currentPassword, admin.passwordHash);
+  if (!matches) return { ok: false as const, error: "Current password is incorrect." };
+
+  if (email === admin.email) return { ok: false as const, error: "That is already your login email." };
+
+  const taken = await prisma.admin.findUnique({ where: { email } });
+  if (taken) return { ok: false as const, error: "That email is already used by another admin." };
+
+  await prisma.admin.update({
+    where: { id: adminId },
+    data: { email },
+  });
+  await prisma.adminPasswordReset.deleteMany({ where: { adminId } });
+  return { ok: true as const, email };
+}
+
 export async function changeAdminPassword(adminId: string, currentPassword: string, newPassword: string) {
   const invalid = validateNewPassword(newPassword);
   if (invalid) return { ok: false as const, error: invalid };
